@@ -78,6 +78,8 @@ main = withUtf8 do
     PlutusV4
     "requireGuardSpendScript_V4_110"
     Guard_V4_110.requireGuardSpendCompiled_V4_110
+  writeEnvelope PlutusV4 "checkContextScript_V4_110" Guard_V4_110.checkContextCompiled_V4_110
+  writeEnvelope PlutusV4 "settlementGuardScript_V4_110" Guard_V4_110.settlementGuardCompiled_V4_110
 
   -- SECP256k1 scripts (PlutusV3)
   writeEnvelopeV3 "verifySchnorrPolicyScriptV3" SECP.verifySchnorrPolicyCompiledV3

@@ -135,6 +135,10 @@ To exercise native-script forwarding, lock the output with
 `{"type":"guard","credential":{"scriptHash":"<guard-script-hash>"}}` instead
 and supply the same Plutus guard when spending it.
 
+For nested transactions, `checkContextScript_V4_110.plutus` checks local and
+batch context fields, and `settlementGuardScript_V4_110.plutus` enforces signed
+child settlement terms. See the [fixture encodings](plutus-scripts/PlutusScripts/Guard/README.md).
+
 ## Architecture
 
 ### Module Organization Pattern
