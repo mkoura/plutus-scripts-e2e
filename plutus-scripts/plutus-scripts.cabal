@@ -157,6 +157,10 @@ library scripts
     PlutusScripts.Casing.Common
     PlutusScripts.Governance.Common
     PlutusScripts.Governance.V_1_1
+    PlutusScripts.Guard.Common
+    PlutusScripts.Guard.Context
+    PlutusScripts.Guard.Settlement
+    PlutusScripts.Guard.V4_110
     PlutusScripts.Hashing.Common
     PlutusScripts.Hashing.Ripemd_160
     PlutusScripts.Hashing.V_1_0
