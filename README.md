@@ -119,6 +119,22 @@ PlutusV3-specific scripts demonstrating governance features:
 - Voting mechanisms
 - Constitutional committee operations
 
+### Dijkstra Guard Scripts
+
+These PlutusV4 fixtures exercise Dijkstra's implementation of the guard pattern
+proposed in [CIP-0112](https://cips.cardano.org/cip/CIP-0112).
+
+- `guardRedeemerScript_V4_110.plutus`: Attach with `--guard-script-file` and
+  `--guard-redeemer-value 42`. It rejects other redeemers or script purposes.
+- `requireGuardSpendScript_V4_110.plutus`: Lock an output with the guard's
+  script hash as a bytestring datum (`{"bytes":"<guard-script-hash>"}`).
+  Spending it requires that script credential in the same transaction body's
+  guard list. The spending redeemer is ignored.
+
+To exercise native-script forwarding, lock the output with
+`{"type":"guard","credential":{"scriptHash":"<guard-script-hash>"}}` instead
+and supply the same Plutus guard when spending it.
+
 ## Architecture
 
 ### Module Organization Pattern

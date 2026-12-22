@@ -26,6 +26,7 @@ import PlutusScripts.Batch7.Value.V_1_2 qualified as Value_1_2
 import PlutusScripts.Bitwise.V_1_0 qualified as BitwiseV0
 import PlutusScripts.Bitwise.V_1_1 qualified as BitwiseV1
 import PlutusScripts.Casing.Casing qualified as Casing
+import PlutusScripts.Guard.V4_110 qualified as Guard_V4_110
 import PlutusScripts.Hashing.V_1_1 qualified as Hashing
 import PlutusScripts.SECP256k1.V_1_1 qualified as SECP
 import PlutusTx.Code (CompiledCode)
@@ -70,6 +71,13 @@ main = withUtf8 do
     PlutusV4
     "witnessRedeemerPolicyScript_V4_110"
     Basic_V4_110.witnessRedeemerPolicyCompiled_V4_110
+
+  -- Dijkstra guards (PlutusV4 / PLC 1.1.0)
+  writeEnvelope PlutusV4 "guardRedeemerScript_V4_110" Guard_V4_110.guardRedeemerCompiled_V4_110
+  writeEnvelope
+    PlutusV4
+    "requireGuardSpendScript_V4_110"
+    Guard_V4_110.requireGuardSpendCompiled_V4_110
 
   -- SECP256k1 scripts (PlutusV3)
   writeEnvelopeV3 "verifySchnorrPolicyScriptV3" SECP.verifySchnorrPolicyCompiledV3
